@@ -1,0 +1,36 @@
+name: Deploy to Hugging Face Space
+
+on:
+  push:
+    branches:
+      - main  # or your default branch
+      - develop
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1️⃣ Checkout your repo
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # 2️⃣ Install dependencies for deployment (optional)
+      - name: Install huggingface_hub
+        run: pip install --upgrade huggingface_hub
+
+      # 3️⃣ Configure Git user
+      - name: Configure git
+        run: |
+          git config --global user.name "github-actions"
+          git config --global user.email "github-actions@github.com"
+
+      # 4️⃣ Push to Hugging Face Space using HF_TOKEN
+      - name: Push to Hugging Face Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          git remote add hf https://Lucas-dlb:$HF_TOKEN@huggingface.co/spaces/Lucas-dlb/oc-p5-ml-api
+          git push hf $GITHUB_REF_NAME:main --force
