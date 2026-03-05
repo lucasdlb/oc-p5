@@ -1,6 +1,6 @@
 ---
 title: OC-P5 ML API
-sdk: docker          # ou gradio si tu utilises Gradio
+sdk: docker
 app_port: 8000
 ---
 
