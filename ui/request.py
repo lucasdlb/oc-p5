@@ -66,7 +66,11 @@ def predict_employee(id_employee: int):
         session.commit()
 
     # 4. Résultat UI
-    label = "🔴 Risque de départ" if response_data["prediction"] == 1 else "🟢 Reste dans l'entreprise"
+    label = (
+        "🔴 Risque de départ"
+        if response_data["prediction"] == 1
+        else "🟢 Reste dans l'entreprise"
+    )
     proba = round(response_data["probability"], 4)
     return label, proba
 
@@ -76,16 +80,14 @@ with gr.Blocks(title="OC-P5 — Prédiction RH") as demo:
 
     with gr.Row():
         employee_input = gr.Number(label="Employee ID", value=1, precision=0)
-        predict_btn    = gr.Button("Prédire")
+        predict_btn = gr.Button("Prédire")
 
     with gr.Row():
         label_out = gr.Text(label="Résultat")
         proba_out = gr.Number(label="Score du modèle")
 
     predict_btn.click(
-        fn=predict_employee,
-        inputs=employee_input,
-        outputs=[label_out, proba_out]
+        fn=predict_employee, inputs=employee_input, outputs=[label_out, proba_out]
     )
 
 if __name__ == "__main__":
