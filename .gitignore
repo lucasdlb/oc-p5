@@ -9,6 +9,7 @@ wheels/
 # Virtual environments
 .venv/
 .env
+.env*
 
 # uv-specific Python version cache
 .python-version

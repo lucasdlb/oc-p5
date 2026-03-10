@@ -5,11 +5,15 @@ import pandas as pd
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
 
-from db.src.clean_df_utils import clean_eval_df, clean_sirh_df, clean_sondage_df
-from db.src.config import settings
-from db.src.config_logging import setup_logging
-from db.src.db_connexion_utils import make_db_url
-from db.src.insert_utils import export_df_with_pk
+from app import (
+    clean_eval_df,
+    clean_sirh_df,
+    clean_sondage_df,
+    export_df_with_pk,
+    make_db_url,
+    settings,
+    setup_logging,
+)
 
 load_dotenv()
 

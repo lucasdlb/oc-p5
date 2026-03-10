@@ -14,6 +14,7 @@ dependencies = [
     "psycopg>=3.3.3",
     "pydantic>=2.12.5",
     "pydantic-settings>=2.13.1",
+    "pytest>=9.0.2",
     "requests>=2.32.5",
     "scikit-learn>=1.8.0",
     "sqlalchemy>=2.0.48",
@@ -27,6 +28,9 @@ dev = [
     "pytest>=9.0.2",
     "ruff>=0.15.4",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 100

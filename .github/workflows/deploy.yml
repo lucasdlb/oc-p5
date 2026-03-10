@@ -6,8 +6,19 @@ on:
       - main  # or your default branch
       - develop
 
+  workflow_dispatch:
+
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - run: uv sync
+      - run: uv run pytest tests/unit/ -v
+
   deploy:
+    needs: test
     runs-on: ubuntu-latest
 
     steps:
@@ -15,7 +26,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 0 # All git history with all branches 0, 1 shallow copy (last commit)
 
       # 2️⃣ Install dependencies for deployment (optional)
       - name: Install huggingface_hub
@@ -34,3 +45,17 @@ jobs:
         run: |
           git remote add hf https://Lucas-dlb:$HF_TOKEN@huggingface.co/spaces/Lucas-dlb/oc-p5-ml-api
           git push hf $GITHUB_REF_NAME:main --force
+
+  post-deploy-test:
+    needs: deploy
+    runs-on: ubuntu-latest
+    env:
+      HGF_API_TOKEN: ${{ secrets.HGF_API_TOKEN }}   # repo secret
+      API_URL: ${{ vars.API_URL }}                   # repo variable (vars. et non secrets.)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - run: uv sync
+      - name: Wait for HF Space to boot
+        run: sleep 120
+      - run: uv run pytest tests/integration/ -v  # ← tests sur HF réel

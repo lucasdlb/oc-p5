@@ -2,8 +2,7 @@ import logging
 
 from sqlalchemy import create_engine, text
 
-from db.src.config_logging import setup_logging
-from db.src.db_connexion_utils import make_db_url
+from app import make_db_url, setup_logging
 
 setup_logging()
 logger = logging.getLogger(__name__)
