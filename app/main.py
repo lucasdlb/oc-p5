@@ -1,8 +1,11 @@
 from fastapi import FastAPI
 
+from app.config_logging import setup_logging
 from app.model_loader import load_model_bundle
 from app.predictor import make_prediction
 from app.shemas import PredictionInput
+
+setup_logging()
 
 app = FastAPI(title="OC-P5 ML API")
 

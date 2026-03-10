@@ -11,6 +11,11 @@ class DbSettings(BaseSettings):
         extra="ignore"
     )
 
+    data_dir:str
+    eval_filename:str = 'extrait_eval.csv'
+    sirh_filename:str = 'extrait_sirh.csv'
+    sondage_filename:str = 'extrait_sondage.csv'
+
     db_user: str
     db_password: str
     db_host: str = "localhost"
