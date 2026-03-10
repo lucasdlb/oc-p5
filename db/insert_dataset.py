@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 from sqlalchemy import create_engine
 
 from db.src.clean_df_utils import clean_eval_df, clean_sirh_df, clean_sondage_df
+from db.src.db_connexion_utils import make_db_url
 from db.src.insert_utils import export_df_with_pk
 
 
@@ -33,12 +34,7 @@ def main():
     sondage_table_name = sondage_path.stem
 
     # Database connection
-    DB_URL = (
-        f"postgresql+psycopg://{os.environ['DB_USER']}:{os.environ['DB_PASSWORD']}"
-        f"@{os.environ.get('DB_HOST', 'localhost')}/{os.environ.get('DB_NAME', 'ocdb')}"
-    )
-
-    engine = create_engine(DB_URL)
+    engine = create_engine(make_db_url())
 
     # Export
     export_df_with_pk(eval_df, eval_table_name, engine)

@@ -1,16 +1,9 @@
-import os
 
-from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 
-load_dotenv()
+from db.src.db_connexion_utils import make_db_url
 
-DB_URL = (
-    f"postgresql+psycopg://{os.environ['DB_USER']}:{os.environ['DB_PASSWORD']}"
-    f"@{os.environ.get('DB_HOST', 'localhost')}/{os.environ.get('DB_NAME', 'ocdb')}"
-)
-
-engine = create_engine(DB_URL)
+engine = create_engine(make_db_url())
 
 with engine.connect() as conn:
     conn.execute(text("""

@@ -1,12 +1,10 @@
-import os
 
-from dotenv import load_dotenv
+from ui.src.config import settings
 
-load_dotenv()
 
 def make_db_url() -> str:
     return (
-        f"postgresql+psycopg://{os.environ['DB_USER']}:{os.environ['DB_PASSWORD']}"
-        f"@{os.environ.get('DB_HOST', 'localhost')}:{os.environ.get('DB_PORT', '5432')}"
-        f"/{os.environ.get('DB_NAME', 'ocdb')}"
+        f"postgresql+psycopg://{settings.db_user}:{settings.db_password}"
+        f"@{settings.db_host}:{settings.db_port}"
+        f"/{settings.db_name}"
     )

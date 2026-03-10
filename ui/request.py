@@ -1,19 +1,15 @@
-import os
 
 import gradio as gr
 import requests
-from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
 from ui.db import get_tables
+from ui.src.config import settings
 from ui.src.db_connexion_utils import make_db_url
 
-load_dotenv()
-
-url = "https://lucas-dlb-oc-p5-ml-api.hf.space/predict"
 headers = {
-    "Authorization": f"Bearer {os.environ["HGF_API_TOKEN"]}",  # ton HF_TOKEN
+    "Authorization": f"Bearer {settings.hgf_api_token}",  # ton HF_TOKEN
     "Content-Type": "application/json",
 }
 
@@ -48,7 +44,7 @@ def predict_employee(id_employee: int):
         existing = session.get(Prediction, data_employee["id_employee"])
 
     response = requests.post(
-        "https://lucas-dlb-oc-p5-ml-api.hf.space/predict",
+        settings.api_url,
         json=data_employee,
         headers=headers,
     )

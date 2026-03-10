@@ -1,10 +1,9 @@
-from pathlib import Path
 
 import joblib  # type: ignore
 
-MODEL_PATH = Path("model/model_bundle.joblib")
+from app.config import settings
 
 
 def load_model_bundle():
-    bundle = joblib.load(MODEL_PATH)
+    bundle = joblib.load(settings.model_path)
     return bundle["model"], bundle["threshold"]
