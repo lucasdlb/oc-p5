@@ -1,4 +1,3 @@
-
 import joblib  # type: ignore
 
 from app.config import settings

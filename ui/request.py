@@ -24,8 +24,10 @@ Tables = get_tables(engine)
 
 logger.info("DB connected, tables loaded")
 
+
 def orm_to_dict(obj):
     return {c.name: getattr(obj, c.name) for c in obj.__table__.columns}
+
 
 # id_employee = 1
 
@@ -34,6 +36,7 @@ ExtraitSondage = Tables.extrait_sondage
 ExtraitEval = Tables.extrait_eval
 
 Prediction = Tables.predictions
+
 
 def predict_employee(id_employee: int):
     logger.info("Prediction requested", extra={"id_employee": id_employee})
@@ -62,19 +65,25 @@ def predict_employee(id_employee: int):
     )
 
     if response.status_code != 200:
-        logger.error("API call failed", extra={
-            "id_employee": id_employee,
-            "status_code": response.status_code,
-        })
+        logger.error(
+            "API call failed",
+            extra={
+                "id_employee": id_employee,
+                "status_code": response.status_code,
+            },
+        )
         return "Erreur API", None
 
     response_data = {k: v for k, v in response.json().items() if k in allowed_cols}
     response_data["id_employee"] = id_employee
 
-    logger.info("Prediction received", extra={
-        "response": response.status_code,
-        "response_data": response_data,
-    })
+    logger.info(
+        "Prediction received",
+        extra={
+            "response": response.status_code,
+            "response_data": response_data,
+        },
+    )
 
     with Session(engine) as session:
         if existing:
@@ -84,7 +93,9 @@ def predict_employee(id_employee: int):
         else:
             prediction = Prediction(**response_data)
             session.add(prediction)
-            logger.debug("Prediction inserted in DB", extra={"id_employee": id_employee})
+            logger.debug(
+                "Prediction inserted in DB", extra={"id_employee": id_employee}
+            )
 
         session.commit()
 
@@ -96,6 +107,7 @@ def predict_employee(id_employee: int):
     )
     proba = round(response_data["probability"], 4)
     return label, proba
+
 
 # --- UI Gradio ---
 with gr.Blocks(title="OC-P5 — Prédiction RH") as demo:

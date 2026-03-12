@@ -13,9 +13,12 @@ def make_prediction(model, threshold, input_data: dict):
     proba = model.decision_function(X=df)[0]
     prediction = int(proba >= threshold)
 
-    logger.info("Prediction made", extra={
-        "probability": round(float(proba), 4),
-        "prediction": prediction,
-    })
+    logger.info(
+        "Prediction made",
+        extra={
+            "probability": round(float(proba), 4),
+            "prediction": prediction,
+        },
+    )
 
     return {"probability": float(proba), "prediction": prediction}

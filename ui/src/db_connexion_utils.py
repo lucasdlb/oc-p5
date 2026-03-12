@@ -1,4 +1,3 @@
-
 from ui.src.config import settings
 
 

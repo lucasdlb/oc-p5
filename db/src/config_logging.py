@@ -7,6 +7,7 @@ from app.config import settings
 
 class JSONFormatter(logging.Formatter):
     """Formatte les logs en JSON pour la prod."""
+
     def format(self, record):
         log = {
             "timestamp": self.formatTime(record),
