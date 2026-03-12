@@ -52,4 +52,3 @@ def clean_sondage_df(df: pd.DataFrame) -> pd.DataFrame:
     df.set_index("id_employee", inplace=True)
 
     return df
-

@@ -1,5 +1,4 @@
-
-from app import settings
+from db.src.config import settings
 
 
 def make_db_url() -> str:
