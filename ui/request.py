@@ -56,6 +56,11 @@ def predict_employee(id_employee: int):
         allowed_cols = Prediction.__table__.columns.keys()
         existing = session.get(Prediction, data_employee["id_employee"])
 
+        # TODO: Moove in model pipeline to make it robust to modelisation changes
+        data_employee["niveau_hierarchique_poste"] = str(
+            data_employee["niveau_hierarchique_poste"]
+        )
+
     logger.info("Sending data to API", extra={"data": data_employee})
 
     response = requests.post(
@@ -106,7 +111,10 @@ def predict_employee(id_employee: int):
         else "🟢 Reste dans l'entreprise"
     )
     proba = round(response_data["probability"], 4)
-    return label, proba
+    api_warnings = response_data["warnings_msg"]
+
+    return label, proba, api_warnings
+
 
 
 # --- UI Gradio ---
@@ -120,9 +128,12 @@ with gr.Blocks(title="OC-P5 — Prédiction RH") as demo:
     with gr.Row():
         label_out = gr.Text(label="Résultat")
         proba_out = gr.Number(label="Score du modèle")
+        warnings_msg = gr.Text(label="Warnings")
 
     predict_btn.click(
-        fn=predict_employee, inputs=employee_input, outputs=[label_out, proba_out]
+        fn=predict_employee,
+        inputs=employee_input,
+        outputs=[label_out, proba_out, warnings_msg],
     )
 
 if __name__ == "__main__":

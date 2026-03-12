@@ -2,7 +2,8 @@ import logging
 
 from sqlalchemy import create_engine, text
 
-from app import make_db_url, setup_logging
+from db.src.config_logging import setup_logging
+from db.src.db_connexion_utils import make_db_url
 
 setup_logging()
 logger = logging.getLogger(__name__)
@@ -10,13 +11,13 @@ logger = logging.getLogger(__name__)
 
 def create_predictions_table(engine):
     with engine.connect() as conn:
+        conn.execute(text("DROP TABLE IF EXISTS predictions"))
         conn.execute(text("""
-            DROP TABLE IF EXISTS predictions;
-
-            CREATE TABLE IF NOT EXISTS predictions (
+            CREATE TABLE predictions (
                 id_employee   INT PRIMARY KEY,
                 probability   FLOAT NOT NULL,
                 prediction    INTEGER NOT NULL,
+                warnings_msg  TEXT,
                 created_at    TIMESTAMP DEFAULT NOW()
             );
         """))
