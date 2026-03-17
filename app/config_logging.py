@@ -1,15 +1,19 @@
+"""Logging configuration for the application."""
+
 import json
 import logging
 import sys
+from typing import Any
 
 from app.config import settings
 
 
 class JSONFormatter(logging.Formatter):
-    """Formatte les logs en JSON pour la prod."""
+    """Format logs as JSON for production environments."""
 
-    def format(self, record):
-        log = {
+    def format(self, record: logging.LogRecord) -> str:
+        """Format a log record as JSON."""
+        log: dict[str, Any] = {
             "timestamp": self.formatTime(record),
             "level": record.levelname,
             "module": record.name,
@@ -19,18 +23,15 @@ class JSONFormatter(logging.Formatter):
         return json.dumps(log)
 
 
-def setup_logging():
+def setup_logging() -> None:
+    """Configure application logging based on environment."""
     console_handler = logging.StreamHandler(sys.stdout)
     file_handler = logging.FileHandler("app.log", mode="a")
 
     if settings.debug:
-        # Dev → logs lisibles
-        formatter = logging.Formatter(
-            "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
-        )
+        formatter = logging.Formatter("%(asctime)s - %(name)s - %(levelname)s - %(message)s")
         level = logging.DEBUG
     else:
-        # Prod → logs JSON parsables
         formatter = JSONFormatter()
         level = logging.INFO
 
