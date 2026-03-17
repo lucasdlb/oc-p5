@@ -5,10 +5,9 @@ import requests
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
-from ui.db import get_tables
 from ui.src.config import settings
 from ui.src.config_logging import setup_logging
-from ui.src.db_connexion_utils import make_db_url
+from ui.src.db_connexion_utils import get_tables, make_db_url
 
 setup_logging()
 logger = logging.getLogger(__name__)

@@ -1,3 +1,7 @@
+"""FastAPI application for employee attrition prediction."""
+
+from typing import Any
+
 from fastapi import FastAPI
 
 from app.config_logging import setup_logging
@@ -13,12 +17,21 @@ model, threshold, train_id_employee = load_model_bundle()
 
 
 @app.get("/")
-def root():
+def root() -> dict[str, str]:
+    """Health check endpoint."""
     return {"message": "API is running 🚀"}
 
 
 @app.post("/predict")
-def predict(data: EmployeeRecord):
+def predict(data: EmployeeRecord) -> dict[str, Any]:
+    """Predict employee attrition.
+
+    Args:
+        data: Employee record with all required features
+
+    Returns:
+        Dictionary with probability, prediction, and warnings
+    """
     result = make_prediction(
         model=model,
         threshold=threshold,

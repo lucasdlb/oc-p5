@@ -3,8 +3,7 @@ name: Deploy to Hugging Face Space
 on:
   push:
     branches:
-      - main  # or your default branch
-      - develop
+      - main
 
   workflow_dispatch:
 
@@ -22,23 +21,23 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1️⃣ Checkout your repo
+      # Checkout your repo
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # All git history with all branches 0, 1 shallow copy (last commit)
+          fetch-depth: 1 # All git history with all branches 0, 1 shallow copy (last commit)
 
-      # 2️⃣ Install dependencies for deployment (optional)
+      # Install dependencies for deployment (optional)
       - name: Install huggingface_hub
         run: pip install --upgrade huggingface_hub
 
-      # 3️⃣ Configure Git user
+      # Configure Git user
       - name: Configure git
         run: |
           git config --global user.name "github-actions"
           git config --global user.email "github-actions@github.com"
 
-      # 4️⃣ Push to Hugging Face Space using HF_TOKEN
+      # Push to Hugging Face Space using HF_TOKEN
       - name: Push to Hugging Face Space
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
@@ -51,11 +50,11 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HGF_API_TOKEN: ${{ secrets.HGF_API_TOKEN }}   # repo secret
-      API_URL: ${{ vars.API_URL }}                   # repo variable (vars. et non secrets.)
+      API_URL: ${{ vars.API_URL }}                  # repo variable
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v3
       - run: uv sync
       - name: Wait for HF Space to boot
-        run: sleep 120
-      - run: uv run pytest tests/integration/ -v  # ← tests sur HF réel
+        run: sleep 180
+      - run: uv run pytest tests/integration/ -v --no-cov
